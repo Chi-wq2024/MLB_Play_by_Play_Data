@@ -218,3 +218,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Local Python environment
+.venv/
+
+# Notebook and Python cache files
+.ipynb_checkpoints/
+__pycache__/
+
+# macOS metadata
+.DS_Store
+
+# Local environment variables
+.env
+
+# Original datasets
+Raw data/
