@@ -1,33 +1,33 @@
-team_id,retro_team_id,franchise_id
-ARI,ARI,ARI
-ATH,ATH,OAK
-ATL,ATL,ATL
-BAL,BAL,BAL
-BOS,BOS,BOS
-CHA,CHA,CHW
-CHN,CHN,CHC
-CIN,CIN,CIN
-CLE,CLE,CLE
-COL,COL,COL
-DET,DET,DET
-FLO,FLO,FLA
-HOU,HOU,HOU
-KCA,KCA,KCR
-LAA,ANA,ANA
-LAN,LAN,LAD
-MIA,MIA,FLA
-MIL,MIL,MIL
-MIN,MIN,MIN
-NYA,NYA,NYY
-NYN,NYN,NYM
-OAK,OAK,OAK
-PHI,PHI,PHI
-PIT,PIT,PIT
-SDN,SDN,SDP
-SEA,SEA,SEA
-SFN,SFN,SFG
-SLN,SLN,STL
-TBA,TBA,TBD
-TEX,TEX,TEX
-TOR,TOR,TOR
-WAS,WAS,WSN
+team_id,team_name,franchise_id
+ANA,Los Angeles Angels of Anaheim,ANA
+ARI,Arizona Diamondbacks,ARI
+ATH,Athletics,OAK
+ATL,Atlanta Braves,ATL
+BAL,Baltimore Orioles,BAL
+BOS,Boston Red Sox,BOS
+CHA,Chicago White Sox,CHW
+CHN,Chicago Cubs,CHC
+CIN,Cincinnati Reds,CIN
+CLE,Cleveland Guardians,CLE
+COL,Colorado Rockies,COL
+DET,Detroit Tigers,DET
+FLO,Florida Marlins,FLA
+HOU,Houston Astros,HOU
+KCA,Kansas City Royals,KCR
+LAN,Los Angeles Dodgers,LAD
+MIA,Miami Marlins,FLA
+MIL,Milwaukee Brewers,MIL
+MIN,Minnesota Twins,MIN
+NYA,New York Yankees,NYY
+NYN,New York Mets,NYM
+OAK,Oakland Athletics,OAK
+PHI,Philadelphia Phillies,PHI
+PIT,Pittsburgh Pirates,PIT
+SDN,San Diego Padres,SDP
+SEA,Seattle Mariners,SEA
+SFN,San Francisco Giants,SFG
+SLN,St. Louis Cardinals,STL
+TBA,Tampa Bay Rays,TBD
+TEX,Texas Rangers,TEX
+TOR,Toronto Blue Jays,TOR
+WAS,Washington Nationals,WSN

@@ -1,0 +1,52 @@
+ballpark_id,ballpark_name,city,state,country
+ANA01,Angel Stadium of Anaheim,Anaheim,CA,US
+ARL02,Globe Life Park in Arlington,Arlington,TX,US
+ARL03,Globe Life Field,Arlington,TX,US
+ATL02,Turner Field,Atlanta,GA,US
+ATL03,Truist Park,Atlanta,GA,US
+BAL12,Oriole Park at Camden Yards,Baltimore,MD,US
+BIR01,Rickwood Field,Birmingham,AL,US
+BOS07,Fenway Park,Boston,MA,US
+BST01,Bristol Motor Speedway,Bristol,TN,US
+BUF05,Sahlen Field,Buffalo,NY,US
+CHI11,Wrigley Field,Chicago,IL,US
+CHI12,Rate Field,Chicago,IL,US
+CIN09,Great American Ballpark,Cincinnati,OH,US
+CLE08,Progressive Field,Cleveland,OH,US
+DEN02,Coors Field,Denver,CO,US
+DET05,Comerica Park,Detroit,MI,US
+DUN01,TD Ballpark,Dunedin,FL,US
+DYE01,Field of Dreams,Dyersville,IA,US
+HOU03,Daikin Park,Houston,TX,US
+KAN06,Kauffman Stadium,Kansas City,MO,US
+LBV01,The Stadium at the ESPN Wide World of Sports,Lake Buena Vista,FL,US
+LON01,London Stadium,London,ENG,UK
+LOS03,Dodger Stadium,Los Angeles,CA,US
+MEX02,Alfredo Harp Helú Stadium,Mexico City,CDMX,MX
+MIA01,Hard Rock Stadium,Miami,FL,US
+MIA02,loanDepot park,Miami,FL,US
+MIL06,American Family Field,Milwaukee,WI,US
+MIN03,Hubert H. Humphrey Metrodome,Minneapolis,MN,US
+MIN04,Target Field,Minneapolis,MN,US
+NYC16,Yankee Stadium I,New York,NY,US
+NYC17,Shea Stadium,New York,NY,US
+NYC20,Citi Field,New York,NY,US
+NYC21,Yankee Stadium II,New York,NY,US
+OAK01,Oakland-Alameda County Coliseum,Oakland,CA,US
+PHI13,Citizens Bank Park,Philadelphia,PA,US
+PHO01,Chase Field,Phoenix,AZ,US
+PIT08,PNC Park,Pittsburgh,PA,US
+SAC01,Sutter Health Field,West Sacramento,CA,US
+SAN02,Petco Park,San Diego,CA,US
+SEA03,T-Mobile Park,Seattle,WA,US
+SEO01,Gocheok Sky Dome,Seoul,Seoul,South Korea
+SFO03,AT&T Park,San Francisco,CA,US
+SJU01,Estadio Hiram Bithorn,San Juan,,PR
+STL10,Busch Stadium III,St. Louis,MO,US
+STP01,Tropicana Field,St. Petersburg,FL,US
+TAM02,George M. Steinbrenner Field,Tampa,FL,US
+TOK01,Tokyo Dome,Tokyo,Tokyo,JP
+TOR02,Rogers Centre,Toronto,ON,CA
+WAS10,RFK Stadium,Washington,DC,US
+WAS11,Nationals Park,Washington,DC,US
+WIL02,BB&T Ballpark at Bowman Field,Williamsport,PA,US
