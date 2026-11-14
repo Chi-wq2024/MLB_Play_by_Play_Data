@@ -6,4 +6,5 @@ CREATE TABLE IF NOT EXISTS Team (
     team_name VARCHAR(100) NOT NULL,
     franchise_id VARCHAR(10) NULL,
     PRIMARY KEY (team_id)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 
+COLLATE=utf8mb4_0900_ai_ci;

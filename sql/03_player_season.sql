@@ -1,6 +1,6 @@
 USE mlb_project;
 
--- Store one batting record per player, season, and stint.
+-- One batting record per player, season, and stint.
 CREATE TABLE PlayerSeasonBatting (
     player_id VARCHAR(20) NOT NULL,
     season_year SMALLINT NOT NULL,
@@ -22,11 +22,16 @@ CREATE TABLE PlayerSeasonBatting (
     sacrifice_flies INT,
 
     PRIMARY KEY (player_id, season_year, stint),
-    FOREIGN KEY (player_id) REFERENCES Player(player_id),
-    FOREIGN KEY (team_id) REFERENCES Team(team_id)
+
+    FOREIGN KEY (player_id)
+        REFERENCES Player(player_id),
+
+    FOREIGN KEY (team_id)
+        REFERENCES Team(team_id)
 ) ENGINE = InnoDB;
 
--- Store pitching workload as outs rather than decimal innings.
+
+-- Pitching workload is stored as outs.
 CREATE TABLE PlayerSeasonPitching (
     player_id VARCHAR(20) NOT NULL,
     season_year SMALLINT NOT NULL,
@@ -45,36 +50,10 @@ CREATE TABLE PlayerSeasonPitching (
     strikeouts INT,
 
     PRIMARY KEY (player_id, season_year, stint),
-    FOREIGN KEY (player_id) REFERENCES Player(player_id),
-    FOREIGN KEY (team_id) REFERENCES Team(team_id)
+
+    FOREIGN KEY (player_id)
+        REFERENCES Player(player_id),
+
+    FOREIGN KEY (team_id)
+        REFERENCES Team(team_id)
 ) ENGINE = InnoDB;
-
--- Check batting records by season.
-SELECT season_year, COUNT(*) AS record_count
-FROM PlayerSeasonBatting
-GROUP BY season_year
-ORDER BY season_year;
-
--- Check pitching records by season.
-SELECT season_year, COUNT(*) AS record_count
-FROM PlayerSeasonPitching
-GROUP BY season_year
-ORDER BY season_year;
-
--- Retrieve Chien-Ming Wang's pitching records.
-SELECT
-    p.first_name,
-    p.last_name,
-    s.season_year,
-    s.stint,
-    s.team_id,
-    s.games,
-    s.games_started,
-    s.wins,
-    s.losses,
-    s.innings_outs
-FROM PlayerSeasonPitching AS s
-JOIN Player AS p
-    ON p.player_id = s.player_id
-WHERE s.player_id = 'wangch01'
-ORDER BY s.season_year, s.stint;
