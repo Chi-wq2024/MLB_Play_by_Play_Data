@@ -19,3 +19,18 @@ CREATE TABLE IF NOT EXISTS Game (
     CONSTRAINT ck_game_scheduled_innings CHECK (scheduled_innings > 0),
     CONSTRAINT ck_game_actual_innings CHECK (actual_innings > 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+USE mlb_project;
+
+SELECT COUNT(*) AS game_rows
+FROM Game;
+
+SELECT season_year, COUNT(*) AS game_count
+FROM Game
+GROUP BY season_year
+ORDER BY season_year;
+
+SELECT *
+FROM Game
+ORDER BY game_date, game_id
+LIMIT 10;

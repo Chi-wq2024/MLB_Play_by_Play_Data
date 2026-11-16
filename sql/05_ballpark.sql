@@ -9,3 +9,13 @@ CREATE TABLE IF NOT EXISTS Ballpark (
     country VARCHAR(50) NULL,
     PRIMARY KEY (ballpark_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+USE mlb_project;
+
+SELECT COUNT(*) AS ballpark_rows
+FROM Ballpark;
+
+SELECT *
+FROM Ballpark
+LIMIT 5;

@@ -57,3 +57,42 @@ CREATE TABLE Play (
 );
 
 -- SHOW CREATE TABLE Play;
+
+USE mlb_project;
+
+-- The count should equal the combined row count of both CSV files.
+SELECT COUNT(*) AS play_rows
+FROM Play;
+
+-- Count imported plays by season.
+SELECT
+    g.season_year,
+    COUNT(*) AS play_rows,
+    COUNT(DISTINCT p.game_id) AS games_with_plays
+FROM Play AS p
+JOIN Game AS g ON p.game_id = g.game_id
+GROUP BY g.season_year
+ORDER BY g.season_year;
+
+-- Count records without a matching Game, batter, or pitcher.
+-- Expected result: 0 for every check.
+SELECT
+    'Missing Game' AS check_name,
+    COUNT(*) AS unmatched_rows
+FROM Play AS p
+LEFT JOIN Game AS g ON p.game_id = g.game_id
+WHERE g.game_id IS NULL
+
+UNION ALL
+
+SELECT 'Missing batter', COUNT(*)
+FROM Play AS p
+LEFT JOIN Player AS b ON p.batter_id = b.player_id
+WHERE b.player_id IS NULL
+
+UNION ALL
+
+SELECT 'Missing pitcher', COUNT(*)
+FROM Play AS p
+LEFT JOIN Player AS pitcher ON p.pitcher_id = pitcher.player_id
+WHERE pitcher.player_id IS NULL;

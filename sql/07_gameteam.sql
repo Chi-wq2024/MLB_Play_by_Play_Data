@@ -17,3 +17,23 @@ CREATE TABLE IF NOT EXISTS GameTeam (
         REFERENCES Team (team_id),
     CONSTRAINT ck_gameteam_role CHECK (home_away IN ('H', 'V'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+USE mlb_project;
+
+SELECT COUNT(*) AS gameteam_rows
+FROM GameTeam;
+
+-- Find games without exactly one home team (H) and one visiting team (V).
+-- Expected result: 0 rows.
+SELECT
+    g.game_id,
+    COUNT(gt.team_id) AS team_count,
+    SUM(CASE WHEN gt.home_away = 'H' THEN 1 ELSE 0 END) AS home_count,
+    SUM(CASE WHEN gt.home_away = 'V' THEN 1 ELSE 0 END) AS visitor_count
+FROM Game AS g
+LEFT JOIN GameTeam AS gt ON g.game_id = gt.game_id
+GROUP BY g.game_id
+HAVING team_count <> 2
+    OR home_count <> 1
+    OR visitor_count <> 1;

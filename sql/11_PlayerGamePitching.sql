@@ -39,3 +39,29 @@ CREATE TABLE IF NOT EXISTS PlayerGamePitching (
   COLLATE=utf8mb4_0900_ai_ci;
 
 -- SHOW CREATE TABLE PlayerGamePitching;
+
+
+USE mlb_project;
+
+-- The count should equal the combined row count of both CSV files.
+SELECT COUNT(*) AS pitching_rows
+FROM PlayerGamePitching;
+
+-- Count imported pitching records by season.
+SELECT g.season_year, COUNT(*) AS pitching_rows
+FROM PlayerGamePitching AS p
+JOIN Game AS g ON p.game_id = g.game_id
+GROUP BY g.season_year
+ORDER BY g.season_year;
+
+-- Find records without a matching Player or GameTeam.
+-- Expected result: 0 rows.
+SELECT p.game_id, p.player_id, p.team_id
+FROM PlayerGamePitching AS p
+LEFT JOIN Player AS player
+    ON p.player_id = player.player_id
+LEFT JOIN GameTeam AS gt
+    ON p.game_id = gt.game_id
+   AND p.team_id = gt.team_id
+WHERE player.player_id IS NULL
+   OR gt.game_id IS NULL;
