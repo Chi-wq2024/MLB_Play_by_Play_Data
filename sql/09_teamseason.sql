@@ -27,3 +27,23 @@ CREATE TABLE IF NOT EXISTS TeamSeason (
         REFERENCES Team (team_id),
     CONSTRAINT ck_teamseason_record CHECK (wins + losses <= games)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+
+USE mlb_project;
+
+-- The total row count should match the CSV file.
+SELECT COUNT(*) AS teamseason_rows
+FROM TeamSeason;
+
+-- Count team records by season.
+SELECT season_year, COUNT(*) AS team_count
+FROM TeamSeason
+GROUP BY season_year
+ORDER BY season_year;
+
+-- Find records without a matching Team.
+-- Expected result: 0 rows.
+SELECT ts.team_id, ts.season_year
+FROM TeamSeason AS ts
+LEFT JOIN Team AS t ON ts.team_id = t.team_id
+WHERE t.team_id IS NULL;
