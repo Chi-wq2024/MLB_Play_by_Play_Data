@@ -1,0 +1,396 @@
+{
+  "created_at_utc": "2026-11-23T02:00:21.601696+00:00",
+  "previous_created_at_utc": "2026-11-21T23:01:27.712612+00:00",
+  "scope": "Existing package paths plus verified SQL migration files; not a full repository inventory.",
+  "missing_previous_paths": [
+    "SQL_MIGRATION_NOTES.md",
+    "SQL_MIGRATION_OFFLINE_RESULTS.txt"
+  ],
+  "files": [
+    {
+      "path": "01_player_mapping.ipynb",
+      "bytes": 17739,
+      "sha256": "9d2d4acb43f0710b8ccb9c49fd01b78cf368c513228b21b1932d53693e8216d8"
+    },
+    {
+      "path": "02_team_mapping.ipynb",
+      "bytes": 38727,
+      "sha256": "c547725f4d3c52492ec04552bb7893f6445a626e1d5b93e7ebbf1f85cde0f0a1"
+    },
+    {
+      "path": "03_player_season.ipynb",
+      "bytes": 47338,
+      "sha256": "958caaaa18a118dd76fe1a3b69ba734c0f17adac15cbdad907f2d66b2e939002"
+    },
+    {
+      "path": "04_play_etl.ipynb",
+      "bytes": 85935,
+      "sha256": "d54b4cab8c4eb4d67f267c6c2e7eb17ea77bccbbfc41ca78199e153a6fc250bd"
+    },
+    {
+      "path": "05_ballpark_etl.ipynb",
+      "bytes": 25805,
+      "sha256": "1e533e6ee649be254daaff8de348995e972231e475d26b65ba1ae69526585d9b"
+    },
+    {
+      "path": "06_game_etl.ipynb",
+      "bytes": 41271,
+      "sha256": "3c7da65f065eaf187a04b9557709e03ba93546a6975e4f596e72b3593ede6cfe"
+    },
+    {
+      "path": "07_gameteam_etl.ipynb",
+      "bytes": 59722,
+      "sha256": "2ba9526d342e0cb8264d17dc3b78c6ae55a9d16a2d405b12b72be2b1b947cc30"
+    },
+    {
+      "path": "08_team_etl.ipynb",
+      "bytes": 44769,
+      "sha256": "9a1c278171e872d765ea1d84b80036e28aae083e9f2a4de76f51c45446ca9f43"
+    },
+    {
+      "path": "09_teamseason_etl.ipynb",
+      "bytes": 57177,
+      "sha256": "9c436d63631f56da68abcdba5f97d10b68505351ce3cbb461b0549e6dc35dd8d"
+    },
+    {
+      "path": "10_game_batting.ipynb",
+      "bytes": 73152,
+      "sha256": "287f29fd7c6049aaf1ef972a71169b316f4963e4b74f60b654c9b126bd034f04"
+    },
+    {
+      "path": "11_game_pitching_etl.ipynb",
+      "bytes": 146018,
+      "sha256": "d3030fbe478a7dc9541f8c6d8dc9ef250c0842398da80da49d65845ea3dfb4a4"
+    },
+    {
+      "path": "OFFLINE_CHECKS.md",
+      "bytes": 1391,
+      "sha256": "bdcd41e94c62fc2f557b470b4f44500b06e028d25a71c3562581dd26182227a1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 16998,
+      "sha256": "92a5e74eea9ccd29f11d601cc508c1b8dcd559187c665dc84e221ed3ba57bc41"
+    },
+    {
+      "path": "START_HERE_zh.md",
+      "bytes": 3255,
+      "sha256": "38ca9fd266f3687dfcd3950e4cf7e0ccda8da565dcde42037703a35638576b39"
+    },
+    {
+      "path": "app_game_viewer.py",
+      "bytes": 9158,
+      "sha256": "a6f58adde16615e734549d7cc292cb6c2adee068a6ebf2bcaa570ce280821a14"
+    },
+    {
+      "path": "app_mlb.py",
+      "bytes": 20349,
+      "sha256": "2ea48610cf8791221401b4beba830459c6103465add5e0669ee1edad309d76dd"
+    },
+    {
+      "path": "capture_versions.py",
+      "bytes": 1799,
+      "sha256": "75684c5c607800b287993a6e0ee2c19d72fb59059aa5b0647aa69b1a4a87c9e4"
+    },
+    {
+      "path": "etl_support.py",
+      "bytes": 2899,
+      "sha256": "4e2f1adbffdba364291d8a7796296fee4cb66a95a8dd5e5bbeaca97765aa6fa2"
+    },
+    {
+      "path": "integration_changes.json",
+      "bytes": 1908,
+      "sha256": "03c290c708f7ec799651809e92f0acb1bdabccbc58c577f2f65692f20685d80c"
+    },
+    {
+      "path": "mongodb_game_demo.ipynb",
+      "bytes": 19881,
+      "sha256": "d07e273a56a8e90b506f3c7d63936de7a3e4ccbace8a30f9f7766df16d6c7ebc"
+    },
+    {
+      "path": "mysql_index_experiments.ipynb",
+      "bytes": 258263,
+      "sha256": "e6a5ef5d059e21270e40ed0c382fe412eb15b63e871655f63ea581b0d334f5e5"
+    },
+    {
+      "path": "mysql_query_validation.ipynb",
+      "bytes": 437093,
+      "sha256": "1d299a13a4365e4e344b2ed2d2410fa83e885b70151c32c1ae8f4b714762c66a"
+    },
+    {
+      "path": "preflight_check.py",
+      "bytes": 4419,
+      "sha256": "4f75d144747f08e58b5f733c631c2f4e6c266442bb54b462e652fa81e2adb60b"
+    },
+    {
+      "path": "project_config.py",
+      "bytes": 3560,
+      "sha256": "1f0ef498861328bd90a332774a41d4777286cd6c5c3801180b39bec0f2e46e61"
+    },
+    {
+      "path": "project_paths.json",
+      "bytes": 860,
+      "sha256": "2f62c57be9434165d053a4dfa2393cca9b0e215ad1de78b5ebbcd8e09534e71a"
+    },
+    {
+      "path": "refresh_package_manifest.py",
+      "bytes": 2215,
+      "sha256": "af10e2a87ee331139ca2bb4ecebd13ac4686ca52562247aaddf78099eecb655f"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 72,
+      "sha256": "bf46e3743b6cd6d37d38d28d1726e191f1a6fb16a676341059b309b0175526a4"
+    },
+    {
+      "path": "sql/00_schema_portable.sql",
+      "bytes": 8581,
+      "sha256": "557e1a3b21e5fb401b49c2e256a2eb143c30ca07d4903902518a9b39950e698d"
+    },
+    {
+      "path": "sql/01_player.sql",
+      "bytes": 773,
+      "sha256": "6536f230305e14a42c1684c30251b218a942a7afb8a7ec149ac9fe3231fcd101"
+    },
+    {
+      "path": "sql/03_player_season.sql",
+      "bytes": 1354,
+      "sha256": "50a07f07d1992564554e50f6e29691fa6318c02c5ddf37db7a1426cc2ac15e75"
+    },
+    {
+      "path": "sql/04_play.sql",
+      "bytes": 2442,
+      "sha256": "dbdef0b847bab67e441c6b4441578d15976c76cb64d5383bc519a35eecff1ee1"
+    },
+    {
+      "path": "sql/05_ballpark.sql",
+      "bytes": 487,
+      "sha256": "78dd5199f9c6f5652dd1e836ba66f761277820ad22e1a2f4116a8efa9a5f2eca"
+    },
+    {
+      "path": "sql/06_game.sql",
+      "bytes": 1130,
+      "sha256": "54a02c5d9123db65e9ec05803ca8b87e70cf5d070a76a8e08d4e849ae6c96200"
+    },
+    {
+      "path": "sql/07_gameteam.sql",
+      "bytes": 1340,
+      "sha256": "00614178eacf9cceb01726a4399b6a10a12d2783bd8c262e82a489f9edf2bd48"
+    },
+    {
+      "path": "sql/08_team.sql",
+      "bytes": 314,
+      "sha256": "60e3da2f7a959e4b1d2eaa12ea0699e39bb97dca2336661c74f55f1bd875bff9"
+    },
+    {
+      "path": "sql/09_teamseason.sql",
+      "bytes": 1601,
+      "sha256": "dc7bd7e0b37ad888d26f738515bcc6c3458e9df994a2d382c49dcac6ee20ce6f"
+    },
+    {
+      "path": "sql/10_PlayerGameBatting.sql",
+      "bytes": 2000,
+      "sha256": "7afaed6dc3bc95afdd3eec11f5b4fb3166b27dde87ef7cd7e5d1cdf1b1704001"
+    },
+    {
+      "path": "sql/11_PlayerGamePitching.sql",
+      "bytes": 1918,
+      "sha256": "0264bebd2e55e4d5449deb2f2db6b141758e51fa90a657e32241d8e7a9da1022"
+    },
+    {
+      "path": "sql/12_integration_validation.sql",
+      "bytes": 6467,
+      "sha256": "6b06b269cf53ce7e8b4ae2259a209f06f568ee2070b8ede913d7c980d340f944"
+    },
+    {
+      "path": "sql/13_sample_queries.sql",
+      "bytes": 2207,
+      "sha256": "ec038bfafe99fd183a734f94abfcb7546d91b2561d238f22e9f9b4dd7db80ef4"
+    },
+    {
+      "path": "sql/14_validation_current_database.sql",
+      "bytes": 6487,
+      "sha256": "5437c30ac5e4ed57b1ac60935cb4d5853595682853041a72188a8cd0a135dc7b"
+    },
+    {
+      "path": "sql/Q1-1.sql",
+      "bytes": 1915,
+      "sha256": "c04b970a786fec3eb0ec2bd0d59c47dcb42960ffc2c46d367868117e8c30fee5"
+    },
+    {
+      "path": "sql/Q1-2.sql",
+      "bytes": 1155,
+      "sha256": "68cb49fa733399b1898ecbd49695c4308d6c9fd9faa3e28bfac259fcdcf436f6"
+    },
+    {
+      "path": "sql/Q1-3.sql",
+      "bytes": 1029,
+      "sha256": "6f2d95f44a9a25fc60aac49497dbdd2a6130a2dd492f49ae68516e59c7b16618"
+    },
+    {
+      "path": "sql/Q1-4.sql",
+      "bytes": 1333,
+      "sha256": "9b9c92b2e3bbe308b71862b1496e8eb15fb2270efc55037c23f46e061736a534"
+    },
+    {
+      "path": "sql/Q2-1.sql",
+      "bytes": 837,
+      "sha256": "6873e7b9b76d8dc35f5a127a9b40f03d228b88b4b421ed3c230984d4c46d75a8"
+    },
+    {
+      "path": "sql/Q2-2.sql",
+      "bytes": 1420,
+      "sha256": "247f8a885b9bf8ea66fcc3a3cbba16f79fc4c192f6f284997a631ad4e6827699"
+    },
+    {
+      "path": "sql/Q2-3.sql",
+      "bytes": 1281,
+      "sha256": "4aa91fb4bbb6e7436f9c0cddfdfacbfc774756cadd6c85d260b624aec54164d2"
+    },
+    {
+      "path": "sql/Q3-1.sql",
+      "bytes": 2082,
+      "sha256": "dfbba7a05cfd68c1250d4e0672054610f6c7d016cf9173f96691f66abfc44e70"
+    },
+    {
+      "path": "sql/Q3-2.sql",
+      "bytes": 767,
+      "sha256": "311be21f1763baa071533448ea449802c46543fed92bed1a188a899941afe36c"
+    },
+    {
+      "path": "sql/verified/connector/Q01A_player_pitching.sql",
+      "bytes": 1302,
+      "sha256": "519db2b6340cb2d34377523edf81eacac4e636f7a1c1dccf77a62798832a2be1"
+    },
+    {
+      "path": "sql/verified/connector/Q01B_player_batting.sql",
+      "bytes": 847,
+      "sha256": "4f9ff8013550310d4cf047094ef9763a0d5c1eef2d767c7ee2891b8af28067bc"
+    },
+    {
+      "path": "sql/verified/connector/Q02_opponent_batting.sql",
+      "bytes": 1249,
+      "sha256": "d042fe85a2889f75194b69f55a23a91bfcc80908d2989c9bd1d1aaeda7a2d342"
+    },
+    {
+      "path": "sql/verified/connector/Q02_opponent_pitching.sql",
+      "bytes": 1220,
+      "sha256": "9f6a604023f912b843793cda6ad77b9666c857ea5f87c9ef1411d132a61a98f6"
+    },
+    {
+      "path": "sql/verified/connector/Q03_ballpark_batting.sql",
+      "bytes": 1084,
+      "sha256": "1508b86baf272b36f593d152e4f8dec779679594db68d8882b20b0c96a5634df"
+    },
+    {
+      "path": "sql/verified/connector/Q03_ballpark_pitching.sql",
+      "bytes": 1135,
+      "sha256": "23081ba96ef69892502aa3bc7926204ddee9ee43de7773c969236509c08ec424"
+    },
+    {
+      "path": "sql/verified/connector/Q04_matchup_ranking.sql",
+      "bytes": 1410,
+      "sha256": "212a32115fd2d1408d1d2a8741572c155ba42ec149544fe9475c9d803742e941"
+    },
+    {
+      "path": "sql/verified/connector/Q05_team_season.sql",
+      "bytes": 902,
+      "sha256": "6b0c5c727695bed099be1e15747d7a4bc2dd717d096f3d1355aa0ff7cf1d769c"
+    },
+    {
+      "path": "sql/verified/connector/Q06_head_to_head.sql",
+      "bytes": 1586,
+      "sha256": "b5a92a9f54b8aea74dabdc2e87d28885404343bac42de70ea295f312486b668d"
+    },
+    {
+      "path": "sql/verified/connector/Q07_bullpen_by_game_length.sql",
+      "bytes": 1500,
+      "sha256": "6534ec733340493de60857a16c89dee69db2b8f32ec75270f7c71c5450100038"
+    },
+    {
+      "path": "sql/verified/connector/Q08_offensive_trends.sql",
+      "bytes": 2453,
+      "sha256": "099415cc10049435452e29c48b7b62f77ef37dcc144cb7e4488dddd7888f1542"
+    },
+    {
+      "path": "sql/verified/connector/Q09_pitching_roles.sql",
+      "bytes": 921,
+      "sha256": "7e8f08992d87ca90201328bb9cd3b6bc91552b3d8900cef95e29710d6b7990ec"
+    },
+    {
+      "path": "sql/verified/parameters.json",
+      "bytes": 1199,
+      "sha256": "7eb3d1aecde724e8cd8492a886c7e1f00689c70a035ddc44dd23aa9729ca3161"
+    },
+    {
+      "path": "sql/verified/sql_manifest.csv",
+      "bytes": 1807,
+      "sha256": "85dc2a56fa67106428d11eb156d18dfed6129186d4c39f1bb472144c02af71c2"
+    },
+    {
+      "path": "sql/verified/workbench/Q01A_player_pitching.sql",
+      "bytes": 1333,
+      "sha256": "788101c37bd8404ed689bb5562f3daab2b8b0a4538d8980a198852287326e140"
+    },
+    {
+      "path": "sql/verified/workbench/Q01B_player_batting.sql",
+      "bytes": 879,
+      "sha256": "e231cc7c2b9f7d0d0be42cc370cf5a19a8a4395ac26daa1c5bb9a6b6001c534c"
+    },
+    {
+      "path": "sql/verified/workbench/Q02_opponent_batting.sql",
+      "bytes": 1296,
+      "sha256": "1e0b26b3583594cf369696f227ef5b70a8214ba34c03953a09de97cc2aa1e955"
+    },
+    {
+      "path": "sql/verified/workbench/Q02_opponent_pitching.sql",
+      "bytes": 1277,
+      "sha256": "a919bd638603a4fe14d5196728fdfb1035231ca75d67b48dec5adc985e285a14"
+    },
+    {
+      "path": "sql/verified/workbench/Q03_ballpark_batting.sql",
+      "bytes": 1131,
+      "sha256": "3d7256c8006c3bdc21297bc35d305431c5ad466ed97c2ef9711d248069541a50"
+    },
+    {
+      "path": "sql/verified/workbench/Q03_ballpark_pitching.sql",
+      "bytes": 1192,
+      "sha256": "84908534cbd43e396055b25fdd7f39948b5c4362221b6ba064b40bc6111b99a3"
+    },
+    {
+      "path": "sql/verified/workbench/Q04_matchup_ranking.sql",
+      "bytes": 1438,
+      "sha256": "a3b3f6f05290764e66ecce2d75de33c55981cc01c5d7a6ae74df5464ad04f2ac"
+    },
+    {
+      "path": "sql/verified/workbench/Q05_team_season.sql",
+      "bytes": 926,
+      "sha256": "c246ffabbe529cc0c72ad8ffd55e9724e55a64389a8db7f3757e978aa2177c0f"
+    },
+    {
+      "path": "sql/verified/workbench/Q06_head_to_head.sql",
+      "bytes": 1627,
+      "sha256": "5e3589c435a256046d1bb8d8398d3ca1153c9d7f7396c7714e28f9ef48d148a0"
+    },
+    {
+      "path": "sql/verified/workbench/Q07_bullpen_by_game_length.sql",
+      "bytes": 1505,
+      "sha256": "94385764ff2e661c8192da9d833e05adef0daaeee6ab0e208590b86254f9d0a6"
+    },
+    {
+      "path": "sql/verified/workbench/Q08_offensive_trends.sql",
+      "bytes": 2417,
+      "sha256": "1e7112dbaab01dc12df4f385f76df27d469524e26be769b3f6bebdc79bce4ea5"
+    },
+    {
+      "path": "sql/verified/workbench/Q09_pitching_roles.sql",
+      "bytes": 885,
+      "sha256": "210e4ec02d7effe66c093e83b92b8eafa28520bcfbca2de6550f2d8876a93252"
+    },
+    {
+      "path": "tests/test_portable.py",
+      "bytes": 14852,
+      "sha256": "fb56f523af4fad9f9748413d7ba33fe105c9e51ec571c8f093ddb2485d4017e7"
+    }
+  ]
+}

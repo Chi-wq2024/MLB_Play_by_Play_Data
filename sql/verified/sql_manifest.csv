@@ -1,0 +1,25 @@
+Query,Version,File,Main Result Rows,Bytes
+Q01A_player_pitching,connector,connector/Q01A_player_pitching.sql,1,1302
+Q01A_player_pitching,workbench,workbench/Q01A_player_pitching.sql,1,1333
+Q01B_player_batting,connector,connector/Q01B_player_batting.sql,1,847
+Q01B_player_batting,workbench,workbench/Q01B_player_batting.sql,1,879
+Q02_opponent_pitching,connector,connector/Q02_opponent_pitching.sql,16,1220
+Q02_opponent_pitching,workbench,workbench/Q02_opponent_pitching.sql,16,1277
+Q02_opponent_batting,connector,connector/Q02_opponent_batting.sql,30,1249
+Q02_opponent_batting,workbench,workbench/Q02_opponent_batting.sql,30,1296
+Q03_ballpark_batting,connector,connector/Q03_ballpark_batting.sql,25,1084
+Q03_ballpark_batting,workbench,workbench/Q03_ballpark_batting.sql,25,1131
+Q03_ballpark_pitching,connector,connector/Q03_ballpark_pitching.sql,11,1135
+Q03_ballpark_pitching,workbench,workbench/Q03_ballpark_pitching.sql,11,1192
+Q04_matchup_ranking,connector,connector/Q04_matchup_ranking.sql,20,1410
+Q04_matchup_ranking,workbench,workbench/Q04_matchup_ranking.sql,20,1438
+Q05_team_season,connector,connector/Q05_team_season.sql,5,902
+Q05_team_season,workbench,workbench/Q05_team_season.sql,5,926
+Q06_head_to_head,connector,connector/Q06_head_to_head.sql,30,1586
+Q06_head_to_head,workbench,workbench/Q06_head_to_head.sql,30,1627
+Q07_bullpen_by_game_length,connector,connector/Q07_bullpen_by_game_length.sql,2,1500
+Q07_bullpen_by_game_length,workbench,workbench/Q07_bullpen_by_game_length.sql,2,1505
+Q08_offensive_trends,connector,connector/Q08_offensive_trends.sql,2,2453
+Q08_offensive_trends,workbench,workbench/Q08_offensive_trends.sql,2,2417
+Q09_pitching_roles,connector,connector/Q09_pitching_roles.sql,10,921
+Q09_pitching_roles,workbench,workbench/Q09_pitching_roles.sql,10,885

@@ -1,0 +1,58 @@
+{
+  "Q01A_player_pitching": {
+    "player_id": "wangch01",
+    "start_year": 2006,
+    "end_year": 2010
+  },
+  "Q01B_player_batting": {
+    "player_id": "judgeaa01",
+    "start_year": 2021,
+    "end_year": 2025
+  },
+  "Q02_opponent_pitching": {
+    "player_id": "wangch01",
+    "start_year": 2006,
+    "end_year": 2010,
+    "min_pitching_outs": 30
+  },
+  "Q02_opponent_batting": {
+    "player_id": "judgeaa01",
+    "start_year": 2021,
+    "end_year": 2025,
+    "min_pa": 20
+  },
+  "Q03_ballpark_batting": {
+    "player_id": "judgeaa01",
+    "start_year": 2021,
+    "end_year": 2025,
+    "min_pa": 20
+  },
+  "Q03_ballpark_pitching": {
+    "player_id": "wangch01",
+    "start_year": 2006,
+    "end_year": 2010,
+    "min_pitching_outs": 30
+  },
+  "Q04_matchup_ranking": {
+    "start_year": 2021,
+    "end_year": 2025,
+    "min_matchup_pa": 10
+  },
+  "Q05_team_season": {
+    "team_id": "NYA",
+    "start_year": 2021,
+    "end_year": 2025
+  },
+  "Q06_head_to_head": {
+    "team_id": "NYA",
+    "start_year": 2021,
+    "end_year": 2025,
+    "min_games": 5
+  },
+  "Q07_bullpen_by_game_length": {
+    "start_year": 2021,
+    "end_year": 2025
+  },
+  "Q08_offensive_trends": {},
+  "Q09_pitching_roles": {}
+}

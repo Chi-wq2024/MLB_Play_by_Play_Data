@@ -233,3 +233,14 @@ __pycache__/
 
 # Original datasets
 Raw data/
+
+# Project Python environment
+/.venv-mlb/
+
+# Generated ETL outputs
+/data/intermediate/
+/data/processed/
+
+# Local backup and connection test
+/app_mlb_before_integration.py
+/app_connection_test.py
