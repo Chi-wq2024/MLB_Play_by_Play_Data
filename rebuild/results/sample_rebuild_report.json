@@ -1,0 +1,543 @@
+{
+  "status": "passed",
+  "started_utc": "2026-11-23T07:05:50.702925+00:00",
+  "project_root": "C:\\Users\\liual\\Desktop\\MLB_Play_by_Play_Data-main_v1",
+  "target_database": "mlb_project_test",
+  "schema_file": "sql\\00_schema_portable.sql",
+  "schema_sha256": "557e1a3b21e5fb401b49c2e256a2eb143c30ca07d4903902518a9b39950e698d",
+  "validation_file": "sql\\14_validation_current_database.sql",
+  "validation_sha256": "5437c30ac5e4ed57b1ac60935cb4d5853595682853041a72188a8cd0a135dc7b",
+  "source_files": [
+    {
+      "table": "Player",
+      "file": "data\\processed\\Player.csv",
+      "rows": 24270,
+      "sha256": "032b9d32e18fb480c6946179bbe1966fd35e4eacb535d7e02c1492aee9e7e165"
+    },
+    {
+      "table": "Team",
+      "file": "data\\processed\\Team.csv",
+      "rows": 32,
+      "sha256": "24e2386760090c9cc635b534200306ffbee162e71a69772813affe2a598954d1"
+    },
+    {
+      "table": "Ballpark",
+      "file": "data\\processed\\Ballpark.csv",
+      "rows": 51,
+      "sha256": "42e03f57e52db058f6e5a3566adee6ec2cc045158a711174a56758e972363dc1"
+    },
+    {
+      "table": "Game",
+      "file": "data\\processed\\Game.csv",
+      "rows": 24293,
+      "sha256": "27d8f90a102214b9f9b027e774eba2f80035077825ad32923119775b82a18262"
+    },
+    {
+      "table": "GameTeam",
+      "file": "data\\processed\\GameTeam.csv",
+      "rows": 48586,
+      "sha256": "5a1c17e362e7f6ca496b3de24acf3cca3d3db85ec822c62571498c3bce887ab4"
+    },
+    {
+      "table": "TeamSeason",
+      "file": "data\\processed\\TeamSeason.csv",
+      "rows": 300,
+      "sha256": "64f2890751982d2c212d4792b3d9794dbcd5a0d071c93abd0022bd857ee91346"
+    },
+    {
+      "table": "PlayerSeasonBatting",
+      "file": "data\\processed\\PlayerSeasonBatting.csv",
+      "rows": 15243,
+      "sha256": "4d72aafb72fdcbbcf6a5a3787e5ee36ada9f121fd1d9d77116b71bc6490dcec8"
+    },
+    {
+      "table": "PlayerSeasonPitching",
+      "file": "data\\processed\\PlayerSeasonPitching.csv",
+      "rows": 8491,
+      "sha256": "98afaedf956fe38f2361bcaf520145ea3cfe863dd000145e45337cb4290b7d29"
+    },
+    {
+      "table": "PlayerGameBatting",
+      "file": "data\\processed\\PlayerGameBatting_2006_2010.csv",
+      "rows": 346889,
+      "sha256": "2b2aff02849d26ba0512feb1d9e8ea43f96c93e1f2617f39db5279518ce7328f"
+    },
+    {
+      "table": "PlayerGameBatting",
+      "file": "data\\processed\\PlayerGameBatting_2021_2025.csv",
+      "rows": 356498,
+      "sha256": "94f2c67de0bb97a0496a7e700a5be17e2ecf3adbf952bd37c5d62d9ff71060d9"
+    },
+    {
+      "table": "PlayerGamePitching",
+      "file": "data\\processed\\PlayerGamePitching_2006_2010.csv",
+      "rows": 94848,
+      "sha256": "9b79534b28e30624a3657120231a50ec8013a7791f02cca09709240b2cfe5d21"
+    },
+    {
+      "table": "PlayerGamePitching",
+      "file": "data\\processed\\PlayerGamePitching_2021_2025.csv",
+      "rows": 104610,
+      "sha256": "a7ebaceb36b1ee51727f1778b371b095d8793698abaed8615cb8c64d5af2eb6f"
+    },
+    {
+      "table": "Play",
+      "file": "data\\processed\\Play_2006_2010.csv",
+      "rows": 982468,
+      "sha256": "a3b4c0e3b167d52af5200143de15f64bf6735b214261e9d8847e6dc74b640435"
+    },
+    {
+      "table": "Play",
+      "file": "data\\processed\\Play_2021_2025.csv",
+      "rows": 949217,
+      "sha256": "3deb1222cfa6588fe5e1b7dd4f59bbe891b93f5173d9482e80394021ea4027fa"
+    }
+  ],
+  "sample_game_ids": [
+    "ARI202503270",
+    "CHA202503270",
+    "CHN202503180",
+    "CHN202503190",
+    "CIN202503270",
+    "HOU202503270",
+    "KCA202503270",
+    "LAN202503270",
+    "MIA202503270",
+    "NYA202503270"
+  ],
+  "sample_selection": "First 10 regular games in 2025 ordered by game_date and game_id; related players and 2025 season records included",
+  "tables": {
+    "Player": {
+      "csv_rows": 260,
+      "database_rows": 260,
+      "all_columns_equal": true
+    },
+    "Team": {
+      "csv_rows": 24,
+      "database_rows": 24,
+      "all_columns_equal": true
+    },
+    "Ballpark": {
+      "csv_rows": 9,
+      "database_rows": 9,
+      "all_columns_equal": true
+    },
+    "Game": {
+      "csv_rows": 10,
+      "database_rows": 10,
+      "all_columns_equal": true
+    },
+    "GameTeam": {
+      "csv_rows": 20,
+      "database_rows": 20,
+      "all_columns_equal": true
+    },
+    "TeamSeason": {
+      "csv_rows": 24,
+      "database_rows": 24,
+      "all_columns_equal": true
+    },
+    "PlayerSeasonBatting": {
+      "csv_rows": 293,
+      "database_rows": 293,
+      "all_columns_equal": true
+    },
+    "PlayerSeasonPitching": {
+      "csv_rows": 119,
+      "database_rows": 119,
+      "all_columns_equal": true
+    },
+    "PlayerGameBatting": {
+      "csv_rows": 302,
+      "database_rows": 302,
+      "all_columns_equal": true
+    },
+    "PlayerGamePitching": {
+      "csv_rows": 96,
+      "database_rows": 96,
+      "all_columns_equal": true
+    },
+    "Play": {
+      "csv_rows": 791,
+      "database_rows": 791,
+      "all_columns_equal": true
+    }
+  },
+  "data_committed": true,
+  "environment": {
+    "python": "3.11.16",
+    "connector": "26.10.0",
+    "pandas": "3.0.5",
+    "mysql": "8.0.46",
+    "default_storage_engine": "InnoDB"
+  },
+  "validation": {
+    "foreign_key_orphans": {
+      "Game \u2192 Ballpark": 0,
+      "GameTeam \u2192 Game": 0,
+      "GameTeam \u2192 Team": 0,
+      "TeamSeason \u2192 Team": 0,
+      "PlayerSeasonBatting \u2192 Player": 0,
+      "PlayerSeasonBatting \u2192 Team": 0,
+      "PlayerSeasonPitching \u2192 Player": 0,
+      "PlayerSeasonPitching \u2192 Team": 0,
+      "PlayerGameBatting \u2192 Player": 0,
+      "PlayerGameBatting \u2192 GameTeam": 0,
+      "PlayerGamePitching \u2192 Player": 0,
+      "PlayerGamePitching \u2192 GameTeam": 0,
+      "Play \u2192 Game": 0,
+      "Play \u2192 batter": 0,
+      "Play \u2192 pitcher": 0
+    },
+    "game_team_roles": "passed",
+    "batting_pitching_coverage": "passed",
+    "play_coverage": "passed",
+    "runs_hits_reconciliation": "passed"
+  },
+  "game_counts_by_season": [
+    [
+      2025,
+      10
+    ]
+  ],
+  "key_metadata_columns": [
+    "TABLE_NAME",
+    "COLUMN_NAME",
+    "CONSTRAINT_NAME",
+    "REFERENCED_TABLE_NAME",
+    "REFERENCED_COLUMN_NAME",
+    "ORDINAL_POSITION"
+  ],
+  "key_metadata": [
+    [
+      "ballpark",
+      "ballpark_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "game",
+      "ballpark_id",
+      "fk_game_ballpark",
+      "ballpark",
+      "ballpark_id",
+      1
+    ],
+    [
+      "game",
+      "game_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "gameteam",
+      "game_id",
+      "fk_gameteam_game",
+      "game",
+      "game_id",
+      1
+    ],
+    [
+      "gameteam",
+      "team_id",
+      "fk_gameteam_team",
+      "team",
+      "team_id",
+      1
+    ],
+    [
+      "gameteam",
+      "game_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "gameteam",
+      "team_id",
+      "PRIMARY",
+      null,
+      null,
+      2
+    ],
+    [
+      "gameteam",
+      "game_id",
+      "uq_gameteam_role",
+      null,
+      null,
+      1
+    ],
+    [
+      "gameteam",
+      "home_away",
+      "uq_gameteam_role",
+      null,
+      null,
+      2
+    ],
+    [
+      "play",
+      "game_id",
+      "play_ibfk_1",
+      "game",
+      "game_id",
+      1
+    ],
+    [
+      "play",
+      "batter_id",
+      "play_ibfk_2",
+      "player",
+      "player_id",
+      1
+    ],
+    [
+      "play",
+      "pitcher_id",
+      "play_ibfk_3",
+      "player",
+      "player_id",
+      1
+    ],
+    [
+      "play",
+      "game_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "play",
+      "event_no",
+      "PRIMARY",
+      null,
+      null,
+      2
+    ],
+    [
+      "player",
+      "player_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "player",
+      "retro_player_id",
+      "uq_player_retro_id",
+      null,
+      null,
+      1
+    ],
+    [
+      "playergamebatting",
+      "game_id",
+      "fk_batting_gameteam",
+      "gameteam",
+      "game_id",
+      1
+    ],
+    [
+      "playergamebatting",
+      "team_id",
+      "fk_batting_gameteam",
+      "gameteam",
+      "team_id",
+      2
+    ],
+    [
+      "playergamebatting",
+      "player_id",
+      "fk_batting_player",
+      "player",
+      "player_id",
+      1
+    ],
+    [
+      "playergamebatting",
+      "game_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "playergamebatting",
+      "player_id",
+      "PRIMARY",
+      null,
+      null,
+      2
+    ],
+    [
+      "playergamebatting",
+      "team_id",
+      "PRIMARY",
+      null,
+      null,
+      3
+    ],
+    [
+      "playergamepitching",
+      "game_id",
+      "fk_pitching_gameteam",
+      "gameteam",
+      "game_id",
+      1
+    ],
+    [
+      "playergamepitching",
+      "team_id",
+      "fk_pitching_gameteam",
+      "gameteam",
+      "team_id",
+      2
+    ],
+    [
+      "playergamepitching",
+      "player_id",
+      "fk_pitching_player",
+      "player",
+      "player_id",
+      1
+    ],
+    [
+      "playergamepitching",
+      "game_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "playergamepitching",
+      "player_id",
+      "PRIMARY",
+      null,
+      null,
+      2
+    ],
+    [
+      "playerseasonbatting",
+      "player_id",
+      "playerseasonbatting_ibfk_1",
+      "player",
+      "player_id",
+      1
+    ],
+    [
+      "playerseasonbatting",
+      "team_id",
+      "playerseasonbatting_ibfk_2",
+      "team",
+      "team_id",
+      1
+    ],
+    [
+      "playerseasonbatting",
+      "player_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "playerseasonbatting",
+      "season_year",
+      "PRIMARY",
+      null,
+      null,
+      2
+    ],
+    [
+      "playerseasonbatting",
+      "stint",
+      "PRIMARY",
+      null,
+      null,
+      3
+    ],
+    [
+      "playerseasonpitching",
+      "player_id",
+      "playerseasonpitching_ibfk_1",
+      "player",
+      "player_id",
+      1
+    ],
+    [
+      "playerseasonpitching",
+      "team_id",
+      "playerseasonpitching_ibfk_2",
+      "team",
+      "team_id",
+      1
+    ],
+    [
+      "playerseasonpitching",
+      "player_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "playerseasonpitching",
+      "season_year",
+      "PRIMARY",
+      null,
+      null,
+      2
+    ],
+    [
+      "playerseasonpitching",
+      "stint",
+      "PRIMARY",
+      null,
+      null,
+      3
+    ],
+    [
+      "team",
+      "team_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "teamseason",
+      "team_id",
+      "fk_teamseason_team",
+      "team",
+      "team_id",
+      1
+    ],
+    [
+      "teamseason",
+      "team_id",
+      "PRIMARY",
+      null,
+      null,
+      1
+    ],
+    [
+      "teamseason",
+      "season_year",
+      "PRIMARY",
+      null,
+      null,
+      2
+    ]
+  ],
+  "finished_utc": "2026-11-23T07:05:51.287611+00:00",
+  "elapsed_seconds": 0.5725282000003062
+}

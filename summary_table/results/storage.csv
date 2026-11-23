@@ -1,0 +1,4 @@
+table,exact_rows,estimated_rows,data_bytes,secondary_index_bytes,allocated_data_and_index_bytes,free_bytes,tablespace_file_bytes,tablespace_allocated_bytes
+playergamebatting,703387,717701,88899584,92585984,181485568,6291456,192937984,192937984
+game,24293,21404,2637824,1589248,4227072,4194304,12582912,12582912
+playerseasonbattingsummary,13710,13546,1589248,0,1589248,4194304,9437184,9437184

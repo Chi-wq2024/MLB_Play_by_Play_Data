@@ -1,0 +1,4 @@
+workload,returned_rows,raw_median_ms,raw_min_ms,raw_max_ms,summary_median_ms,summary_min_ms,summary_max_ms,speedup,first_observed_raw_ms,first_observed_summary_ms
+all_player_seasons,13710,2131.2458,1902.7721,2489.1552,38.3502,29.7531,50.0046,55.57326428545353,2079.2335,30.4488
+season_2025_hr_leaders,20,165.5153,142.5504,209.1276,4.6929,4.1916,6.5794,35.26930043256835,152.3525,4.4817
+one_player_history,8,10.9776,9.3193,16.9748,0.7056,0.2016,0.8536,15.557823129251702,44.6724,0.9395

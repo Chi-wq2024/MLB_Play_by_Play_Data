@@ -1,0 +1,71 @@
+erDiagram
+    Player {
+        varchar player_id PK
+    }
+    Team {
+        varchar team_id PK
+    }
+    Ballpark {
+        varchar ballpark_id PK
+    }
+    Game {
+        varchar game_id PK
+        varchar ballpark_id FK
+    }
+    GameTeam {
+        varchar game_id PK, FK
+        varchar team_id PK, FK
+    }
+    TeamSeason {
+        varchar team_id PK, FK
+        smallint season_year PK
+    }
+    PlayerSeasonBatting {
+        varchar player_id PK, FK
+        smallint season_year PK
+        smallint stint PK
+        varchar team_id FK
+    }
+    PlayerSeasonPitching {
+        varchar player_id PK, FK
+        smallint season_year PK
+        smallint stint PK
+        varchar team_id FK
+    }
+    PlayerGameBatting {
+        varchar game_id PK, FK
+        varchar player_id PK, FK
+        varchar team_id PK, FK
+    }
+    PlayerGamePitching {
+        varchar game_id PK, FK
+        varchar player_id PK, FK
+        varchar team_id FK
+    }
+    Play {
+        varchar game_id PK, FK
+        smallint event_no PK
+        varchar batter_id FK
+        varchar pitcher_id FK
+    }
+    PlayerSeasonBattingSummary {
+        varchar player_id PK, FK
+        smallint season_year PK
+    }
+
+    Ballpark ||..o{ Game : "ballpark_id"
+    Game ||--o{ GameTeam : "game_id"
+    Team ||--o{ GameTeam : "team_id"
+    Team ||--o{ TeamSeason : "team_id"
+    Player ||--o{ PlayerSeasonBatting : "player_id"
+    Team ||..o{ PlayerSeasonBatting : "team_id"
+    Player ||--o{ PlayerSeasonPitching : "player_id"
+    Team ||..o{ PlayerSeasonPitching : "team_id"
+    Player ||--o{ PlayerGameBatting : "player_id"
+    GameTeam ||--o{ PlayerGameBatting : "game_id, team_id"
+    Player ||--o{ PlayerGamePitching : "player_id"
+    GameTeam ||..o{ PlayerGamePitching : "game_id, team_id"
+    Game ||--o{ Play : "game_id"
+    Player ||..o{ Play : "batter_id"
+    Player ||..o{ Play : "pitcher_id"
+    Player ||--o{ PlayerSeasonBattingSummary : "player_id"

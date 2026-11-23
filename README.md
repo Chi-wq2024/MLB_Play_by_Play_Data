@@ -38,10 +38,16 @@ The existing MySQL database, analytical interface and Game Viewer have been
 reported as locally tested. The recorded fixed-sample comparison passed for
 100 games, with 0 failures.
 
-The portable notebook revision has passed synthetic-data integration checks.
-It still requires a full-data rerun on the team's machine. The supplied source
-inventory lacks the original `Parks.csv`; obtain the same file used by the
-ballpark author and place it at `Raw data/Parks.csv` before a complete raw-data rebuild.
+The processed-CSV rebuild completed successfully on November 22, 2026,
+using `rebuild/rebuild_from_csv.ipynb` and the SQL in this project revision.
+All 11 core tables were loaded into `mlb_project_rebuild` and passed the
+recorded validation checks. Evidence is available in
+[the full rebuild report](rebuild/results/full_rebuild_report.json).
+
+The portable raw-source ETL revision has passed synthetic-data integration
+checks and still requires a full raw-data rerun on the team's machine.
+Raw inputs must be supplied at the configured locations, including the original
+`Parks.csv` used by the ballpark author, before a complete raw-data rebuild.
 
 
 ## MongoDB component and application interface
@@ -323,8 +329,11 @@ notebooks, schema creation, shared configuration and documentation.
   passed the batch consistency workflow.
 - Source-path variations, duplicate Play inputs, missing Parks.csv reporting
   and failed-filter preservation of previous intermediate files were tested.
-- These tests do not replace a rerun on the actual raw data or a live MySQL /
-  MongoDB integration test. The missing original park source remains required.
+- The synthetic tests above cover the revised raw-source transformations.
+  A full raw-data rerun and live validation of that transformation workflow
+  remain pending. Original raw inputs, including Parks.csv, are required.
+- The separate processed-CSV workflow has now passed a live full-data MySQL
+  rebuild, as recorded in the rebuild evidence below.
 
 ## Data-scope note for Q8
 
@@ -332,3 +341,148 @@ Q8 combines game-level batting totals/game counts with season-level stolen-base
 totals. Confirm equal season/team/game-type/completeness coverage before
 interpreting stolen bases per game. UI agreement with the reference SQL does
 not independently establish that scope equivalence.
+
+
+## Rebuild from the supplied processed CSVs
+
+Open `rebuild/rebuild_from_csv.ipynb` in VS Code and choose a Python kernel
+with the packages in `requirements.txt`. Run the notebook cells in order.
+This workflow reads the supplied CSVs and loads MySQL. The raw-source ETL
+workflow remains documented above.
+
+1. Review the project root, CSV directory, connection host/port/user, and
+   `TARGET_DATABASE`. The default destination is `mlb_project_rebuild`.
+2. Run the CSV preflight to validate columns, count rows, and fingerprint files.
+3. Run the function-definition cell.
+4. To perform the rebuild, set `ENABLE_REBUILD=True` in the settings cell,
+   rerun that cell, and execute the final cell. Enter the MySQL password when
+   prompted, unless `MLB_MYSQL_PASSWORD` is already set locally.
+
+The notebook uses the latest local `project_config.py`,
+`sql/00_schema_portable.sql`, and `sql/14_validation_current_database.sql`.
+It resolves paths from the selected project folder. An `MLB_PROJECT_ROOT`
+override pointing to another project is rejected. The target database is
+explicitly selected by `TARGET_DATABASE`, separately from the shared
+`MYSQL_DATABASE` default. Host, port, and user follow the shared settings.
+
+The target must be absent or contain no tables/views and use utf8mb4 with
+utf8mb4_0900_ai_ci. The account needs database/table creation and data-loading
+permissions. The notebook creates the 11 core tables and loads them with
+foreign-key enforcement and one data transaction. CSV/database counts,
+15 orphan checks, home/visitor roles, batting/pitching/play coverage,
+player-to-team run/hit totals, and the game scope must pass before commit.
+The current schema uses `(game_id, player_id)` as the PlayerGamePitching PK.
+
+Successful execution writes `rebuild/results/full_rebuild_report.json`.
+The report includes source and SQL hashes, exact counts, live key metadata,
+validation outcomes, environment versions, timestamps, and commit status.
+The report is generated from that run. Failure reports record the exception
+type and status. Data inserts are rolled back on failure, while DDL-created
+tables may remain. A subsequent rebuild requires an empty target. Previous
+reports at the same output path are overwritten.
+
+Expected counts for the currently supplied data are Player 24,270, Team 32,
+Ballpark 51, Game 24,293, GameTeam 48,586, TeamSeason 300,
+PlayerSeasonBatting 15,243, PlayerSeasonPitching 8,491,
+PlayerGameBatting 703,387, PlayerGamePitching 199,458, and Play 1,931,685.
+The notebook calculates expected counts directly from the actual input files.
+
+The derived summary is created separately after the core rebuild. The current
+summary SQL and benchmark use `mlb_project`; align their destination before
+using them against a differently named rebuild database.
+
+### Recorded full CSV rebuild
+
+The notebook completed a live full-data rebuild on November 22, 2026
+(America/Los_Angeles). The saved report records `status: passed` and
+`data_committed: true` for `mlb_project_rebuild`.
+
+- All 11 core tables passed CSV/database count comparisons, totaling
+  2,955,796 rows from 14 processed CSV files.
+- All 15 orphan counts were zero. Home/visitor roles, batting/pitching coverage,
+  play coverage, player-to-team runs/hits, and the study game scope passed.
+- The actual run used Python 3.11.16, pandas 3.0.5,
+  mysql-connector-python 26.10.0, MySQL 8.0.46, and InnoDB.
+- Total recorded runtime was 454.41 seconds, including loading and validation.
+
+See [full_rebuild_report.json](rebuild/results/full_rebuild_report.json)
+for per-table counts, input/SQL hashes, live keys, and timestamps. The recorded
+schema and validation SQL hashes match the current files at documentation review.
+
+This evidence covers loading the supplied processed CSVs into MySQL. A full
+raw-source transformation rerun remains pending. The current-schema small-sample
+rebuild has also passed, as recorded below. The derived summary uses its own notebook and
+experiment evidence.
+
+
+## Current-schema sample rebuild
+
+Open `rebuild/sample_rebuild_test.ipynb` and run the cells in order. It uses
+this project's configuration, portable schema, processed CSVs, and integration
+validation SQL. Review `TARGET_DATABASE`, then enable the final execution
+through `ENABLE_REBUILD=True` in the settings cell. The default target is
+`mlb_project_test`, which must be empty before a fresh run.
+
+The sample consists of the first ten 2025 regular games ordered by game_date
+and game_id. It includes all related game-team, player-game, and Play records,
+all referenced players and ballparks, the selected players' 2025 season records,
+and the teams referenced by those records with their 2025 TeamSeason records.
+This rule preserves the full selected-player season stints across teams.
+
+The live test completed successfully using the current eleven-table schema.
+The current recorded run recreated `mlb_project_test` using the latest schema.
+The older test database was dropped with user approval before this run.
+The separately validated `mlb_project_test_v1` remains available from the
+preceding run.
+
+| Table | Sample rows |
+|---|---:|
+| Player | 260 |
+| Team | 24 |
+| Ballpark | 9 |
+| Game | 10 |
+| GameTeam | 20 |
+| TeamSeason | 24 |
+| PlayerSeasonBatting | 293 |
+| PlayerSeasonPitching | 119 |
+| PlayerGameBatting | 302 |
+| PlayerGamePitching | 96 |
+| Play | 791 |
+| Total | 1,948 |
+
+Every column in every sample table matched the source-derived sample.
+All 15 orphan checks returned zero. Game roles, batting/pitching/play coverage,
+player-to-team runs/hits, and the sample scope passed. The current
+PlayerGamePitching primary key is `(game_id, player_id)`.
+
+See [sample_rebuild_report.json](rebuild/results/sample_rebuild_report.json)
+for the actual selected game IDs, source and SQL hashes, environment versions,
+live keys, per-table content checks, validation results, and commit status.
+The previous 1,909-row sample used different season-record selection. Its
+counts should be kept separate from this current 1,948-row sample.
+
+The notebook rejects an existing populated target. A completed test does not
+need to be rerun. To perform another fresh test, review a new empty target
+before enabling execution. The report at the configured output path is
+replaced on each execution.
+
+
+## Schema and summary experiment documentation
+
+- [Schema and data grain](docs/schema.md) describes the 11 core tables and
+  derived summary, primary keys, foreign keys, and design decisions.
+- [Key-level ERD](docs/erd.mmd) represents the declared foreign-key relationships.
+- [Summary experiment report](summary_table/EXPERIMENT_REPORT.md) explains
+  equivalence, measured latency, execution plans, build cost, storage, and refresh.
+- [Summary notebook](summary_table/summary_table.ipynb) creates and validates the
+  summary and runs the benchmark. It targets `mlb_project` and uses `MLB_DB_*`
+  connection overrides. Review its target separately from the rebuild settings.
+
+The saved benchmark describes the recorded run in `mlb_project`. Full-data
+reconstruction evidence targets `mlb_project_rebuild`, and the current sample
+evidence targets `mlb_project_test`. Each result file identifies its own run.
+
+Saved reports retain original byte-level file fingerprints. Git checkout
+settings can change LF/CRLF line endings and therefore byte hashes while
+preserving SQL or CSV text content. Regenerate evidence on the receiving
+machine when exact local file fingerprints are needed.
