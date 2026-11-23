@@ -1,10 +1,19 @@
 {
-  "created_at_utc": "2026-11-23T02:00:21.601696+00:00",
-  "previous_created_at_utc": "2026-11-21T23:01:27.712612+00:00",
+  "created_at_utc": "2026-11-23T03:18:56.624625+00:00",
+  "previous_created_at_utc": "2026-11-23T02:00:21.601696+00:00",
   "scope": "Existing package paths plus verified SQL migration files; not a full repository inventory.",
   "missing_previous_paths": [
     "SQL_MIGRATION_NOTES.md",
-    "SQL_MIGRATION_OFFLINE_RESULTS.txt"
+    "SQL_MIGRATION_OFFLINE_RESULTS.txt",
+    "sql/Q1-1.sql",
+    "sql/Q1-2.sql",
+    "sql/Q1-3.sql",
+    "sql/Q1-4.sql",
+    "sql/Q2-1.sql",
+    "sql/Q2-2.sql",
+    "sql/Q2-3.sql",
+    "sql/Q3-1.sql",
+    "sql/Q3-2.sql"
   ],
   "files": [
     {
@@ -213,49 +222,9 @@
       "sha256": "5437c30ac5e4ed57b1ac60935cb4d5853595682853041a72188a8cd0a135dc7b"
     },
     {
-      "path": "sql/Q1-1.sql",
-      "bytes": 1915,
-      "sha256": "c04b970a786fec3eb0ec2bd0d59c47dcb42960ffc2c46d367868117e8c30fee5"
-    },
-    {
-      "path": "sql/Q1-2.sql",
-      "bytes": 1155,
-      "sha256": "68cb49fa733399b1898ecbd49695c4308d6c9fd9faa3e28bfac259fcdcf436f6"
-    },
-    {
-      "path": "sql/Q1-3.sql",
-      "bytes": 1029,
-      "sha256": "6f2d95f44a9a25fc60aac49497dbdd2a6130a2dd492f49ae68516e59c7b16618"
-    },
-    {
-      "path": "sql/Q1-4.sql",
-      "bytes": 1333,
-      "sha256": "9b9c92b2e3bbe308b71862b1496e8eb15fb2270efc55037c23f46e061736a534"
-    },
-    {
-      "path": "sql/Q2-1.sql",
-      "bytes": 837,
-      "sha256": "6873e7b9b76d8dc35f5a127a9b40f03d228b88b4b421ed3c230984d4c46d75a8"
-    },
-    {
-      "path": "sql/Q2-2.sql",
-      "bytes": 1420,
-      "sha256": "247f8a885b9bf8ea66fcc3a3cbba16f79fc4c192f6f284997a631ad4e6827699"
-    },
-    {
-      "path": "sql/Q2-3.sql",
-      "bytes": 1281,
-      "sha256": "4aa91fb4bbb6e7436f9c0cddfdfacbfc774756cadd6c85d260b624aec54164d2"
-    },
-    {
-      "path": "sql/Q3-1.sql",
-      "bytes": 2082,
-      "sha256": "dfbba7a05cfd68c1250d4e0672054610f6c7d016cf9173f96691f66abfc44e70"
-    },
-    {
-      "path": "sql/Q3-2.sql",
-      "bytes": 767,
-      "sha256": "311be21f1763baa071533448ea449802c46543fed92bed1a188a899941afe36c"
+      "path": "sql/verified/.DS_Store",
+      "bytes": 6148,
+      "sha256": "633918df15bad6dc7efc03d2969b84c85169e9cd5abf08c5309b4f1052a79fb7"
     },
     {
       "path": "sql/verified/connector/Q01A_player_pitching.sql",
