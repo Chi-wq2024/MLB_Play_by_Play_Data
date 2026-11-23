@@ -1,7 +1,7 @@
 USE mlb_project;
 
 -- One batting record per player, season, and stint.
-CREATE TABLE PlayerSeasonBatting (
+CREATE TABLE IF NOT EXISTS PlayerSeasonBatting (
     player_id VARCHAR(20) NOT NULL,
     season_year SMALLINT NOT NULL,
     stint SMALLINT NOT NULL,
@@ -32,7 +32,7 @@ CREATE TABLE PlayerSeasonBatting (
 
 
 -- Pitching workload is stored as outs.
-CREATE TABLE PlayerSeasonPitching (
+CREATE TABLE IF NOT EXISTS PlayerSeasonPitching (
     player_id VARCHAR(20) NOT NULL,
     season_year SMALLINT NOT NULL,
     stint SMALLINT NOT NULL,

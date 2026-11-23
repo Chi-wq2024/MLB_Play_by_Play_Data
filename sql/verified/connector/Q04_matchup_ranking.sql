@@ -1,26 +1,26 @@
-USE mlb_project;
+-- Verified query: Q04_matchup_ranking
+-- Bind named parameters with MySQL Connector/Python.
+-- Retrosheet sample excludes the three study-period tiebreakers.
+-- Lahman season totals retain tiebreakers; see acceptance notes.
 
--- Set the period and minimum plate appearances per matchup.
-SET @start_year = 2021;
-SET @end_year = 2025;
-SET @min_matchup_pa = 10;
-
--- Q4: Rank batter-pitcher pairs by plate appearances.
 WITH matchups AS (
     SELECT
         pl.batter_id,
         pl.pitcher_id,
         SUM(pl.is_plate_appearance) AS plate_appearances,
         SUM(pl.is_at_bat) AS at_bats,
-        SUM(pl.is_single + pl.is_double + pl.is_triple + pl.is_home_run) AS hits,
+        SUM(
+            pl.is_single + pl.is_double
+            + pl.is_triple + pl.is_home_run
+        ) AS hits,
         SUM(pl.is_home_run) AS home_runs,
         SUM(pl.is_walk) AS walks,
         SUM(pl.is_strikeout) AS strikeouts
     FROM Play AS pl
     JOIN Game AS g ON pl.game_id = g.game_id
-    WHERE g.season_year BETWEEN @start_year AND @end_year
+    WHERE g.season_year BETWEEN %(start_year)s AND %(end_year)s
     GROUP BY pl.batter_id, pl.pitcher_id
-    HAVING SUM(pl.is_plate_appearance) >= @min_matchup_pa
+    HAVING SUM(pl.is_plate_appearance) >= %(min_matchup_pa)s
 )
 SELECT
     m.batter_id,
@@ -33,7 +33,9 @@ SELECT
     m.home_runs,
     m.walks,
     m.strikeouts,
-    ROUND(1.0 * m.hits / NULLIF(m.at_bats, 0), 3) AS batting_average
+    ROUND(
+        1.0 * m.hits / NULLIF(m.at_bats, 0), 3
+    ) AS batting_average
 FROM matchups AS m
 JOIN Player AS b ON m.batter_id = b.player_id
 JOIN Player AS p ON m.pitcher_id = p.player_id

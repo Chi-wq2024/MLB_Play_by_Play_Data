@@ -1,6 +1,6 @@
 USE mlb_project;
 
-CREATE TABLE Play (
+CREATE TABLE IF NOT EXISTS Play (
     game_id VARCHAR(20) NOT NULL,
     event_no SMALLINT UNSIGNED NOT NULL,
     inning TINYINT UNSIGNED NOT NULL,
@@ -56,7 +56,7 @@ CREATE TABLE Play (
         CHECK (is_strikeout IN (0, 1))
 );
 
--- SHOW CREATE TABLE Play;
+-- SHOW CREATE TABLE IF NOT EXISTS Play;
 
 USE mlb_project;
 

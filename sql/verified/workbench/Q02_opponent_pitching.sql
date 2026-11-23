@@ -1,12 +1,14 @@
+-- Verified query: Q02_opponent_pitching
+-- Retrosheet sample excludes the three study-period tiebreakers.
+-- Lahman season totals retain tiebreakers; see acceptance notes.
+
 USE mlb_project;
 
--- Set parameters for this query.
 SET @player_id = 'wangch01';
 SET @start_year = 2006;
 SET @end_year = 2010;
 SET @min_pitching_outs = 30;
 
--- Q2: Compare a pitcher's performance against opposing teams.
 SELECT
     opponent.team_id AS opponent_id,
     t.team_name AS opponent_name,
@@ -16,8 +18,14 @@ SELECT
     SUM(p.hits_allowed) AS hits_allowed,
     SUM(p.walks) AS walks,
     SUM(p.strikeouts) AS strikeouts,
-    ROUND(27.0 * SUM(p.earned_runs) / NULLIF(SUM(p.outs_recorded), 0), 3) AS era,
-    ROUND(3.0 * (SUM(p.hits_allowed) + SUM(p.walks)) / NULLIF(SUM(p.outs_recorded), 0), 3) AS whip
+    ROUND(
+        27.0 * SUM(p.earned_runs)
+        / NULLIF(SUM(p.outs_recorded), 0), 3
+    ) AS era,
+    ROUND(
+        3.0 * (SUM(p.hits_allowed) + SUM(p.walks))
+        / NULLIF(SUM(p.outs_recorded), 0), 3
+    ) AS whip
 FROM PlayerGamePitching AS p
 JOIN Game AS g ON p.game_id = g.game_id
 JOIN GameTeam AS opponent

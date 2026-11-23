@@ -1,10 +1,9 @@
 USE mlb_project;
 
--- Remove the Player table and all its data.
-DROP TABLE Player;
+-- Preserve existing tables/data. For a clean rebuild, use a separate empty database.
 
 -- Recreate the complete Player structure.
-CREATE TABLE Player (
+CREATE TABLE IF NOT EXISTS Player (
     player_id VARCHAR(20) NOT NULL,
     first_name VARCHAR(100),
     last_name VARCHAR(100),

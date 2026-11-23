@@ -1,4 +1,8 @@
--- Q9: Measure the yearly share of pitching outs recorded by relievers.
+-- Verified query: Q09_pitching_roles
+-- Bind named parameters with MySQL Connector/Python.
+-- Retrosheet sample excludes the three study-period tiebreakers.
+-- Lahman season totals retain tiebreakers; see acceptance notes.
+
 SELECT
     g.season_year,
     SUM(

@@ -1,0 +1,24 @@
+{
+  "people": "Raw data/plays/People.csv",
+  "allplayers": "Raw data/plays/allplayers-Retrosheet.csv",
+  "batting_lahman": "Raw data/Batting-lahman.csv",
+  "pitching_lahman": "Raw data/Pitching-lahman.csv",
+  "teams": "Raw data/Teams.csv",
+  "gameinfo": "Raw data/gameinfo/gameinfo.csv",
+  "teamstats": "Raw data/teamstats/teamstats.csv",
+  "batting_retro": "Raw data/batting-Retrosheet.csv",
+  "pitching_retro": "Raw data/pitching-Retrosheet.csv",
+  "parks": "Raw data/Parks.csv",
+  "plays": [
+    "Raw data/plays/2006plays.csv",
+    "Raw data/plays/2007plays.csv",
+    "Raw data/plays/2008plays.csv",
+    "Raw data/plays/2009plays.csv",
+    "Raw data/plays/2010plays.csv",
+    "Raw data/plays/2021plays.csv",
+    "Raw data/plays/2022plays.csv",
+    "Raw data/plays/2023plays.csv",
+    "Raw data/plays/2024plays.csv",
+    "Raw data/plays/2025plays.csv"
+  ]
+}

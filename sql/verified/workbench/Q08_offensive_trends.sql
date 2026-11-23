@@ -1,6 +1,9 @@
+-- Verified query: Q08_offensive_trends
+-- Retrosheet sample excludes the three study-period tiebreakers.
+-- Lahman season totals retain tiebreakers; see acceptance notes.
+
 USE mlb_project;
 
--- Q8: Compare offensive rates between the two study periods.
 WITH batting_by_period AS (
     SELECT
         CASE
@@ -20,6 +23,8 @@ WITH batting_by_period AS (
     GROUP BY period
 ),
 steals_by_period AS (
+    -- The three excluded tiebreakers contributed 0 SB and 0 CS.
+    -- No numerical deduction from Lahman totals is required.
     SELECT
         CASE
             WHEN season_year BETWEEN 2006 AND 2010
@@ -50,12 +55,25 @@ SELECT
     b.period,
     g.games,
     b.plate_appearances,
-    ROUND(100.0 * b.home_runs / NULLIF(b.plate_appearances, 0), 2) AS home_run_percentage,
-    ROUND(100.0 * b.strikeouts / NULLIF(b.plate_appearances, 0), 2) AS strikeout_percentage,
-    ROUND(1.0 * b.hits / NULLIF(b.at_bats, 0), 3) AS batting_average,
+    ROUND(
+        100.0 * b.home_runs
+        / NULLIF(b.plate_appearances, 0), 2
+    ) AS home_runs_per_100_pa,
+    ROUND(
+        100.0 * b.strikeouts
+        / NULLIF(b.plate_appearances, 0), 2
+    ) AS strikeouts_per_100_pa,
+    ROUND(
+        1.0 * b.hits / NULLIF(b.at_bats, 0), 3
+    ) AS batting_average,
     s.stolen_bases,
-    ROUND(1.0 * s.stolen_bases / NULLIF(g.games, 0), 3) AS stolen_bases_per_game,
-    ROUND(100.0 * s.stolen_bases / NULLIF(s.stolen_bases + s.caught_stealing, 0), 2) AS stolen_base_success_percentage
+    ROUND(
+        1.0 * s.stolen_bases / NULLIF(g.games, 0), 3
+    ) AS stolen_bases_per_game,
+    ROUND(
+        100.0 * s.stolen_bases
+        / NULLIF(s.stolen_bases + s.caught_stealing, 0), 2
+    ) AS stolen_base_success_percentage
 FROM batting_by_period AS b
 JOIN steals_by_period AS s ON b.period = s.period
 JOIN games_by_period AS g ON b.period = g.period
